@@ -7,8 +7,7 @@ export const page = (games: Game[]) => `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="${games[0]?.felt}" />
-    <meta name="description" content="Kartenspiele mit Freunden, jeder am eigenen Handy." />
+    <meta name="description" content="Kleine Spiele, allein oder mit Freunden." />
     <title>Spiele</title>
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -17,20 +16,16 @@ export const page = (games: Game[]) => `<!doctype html>
     <link rel="stylesheet" href="page.css" />
   </head>
   <body>
-    <main>${games.map(tile).join('')}
+    <main>${games.map(launcher).join('')}
     </main>
   </body>
 </html>
 `;
 
-const tile = (game: Game) => `
-      <a href="${escape(game.address)}" style="--felt: ${game.felt}">
+const launcher = (game: Game) => `
+      <a href="${escape(game.address)}">
         <img src="${iconFile(game)}" alt="" />
-        <div>
-          <strong>${escape(game.name)}</strong>
-          <p>${escape(game.about)}</p>
-          <p>${escape(game.players)}</p>
-        </div>
+        ${escape(game.name)}
       </a>`;
 
 const escape = (text: string) =>

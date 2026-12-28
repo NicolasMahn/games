@@ -6,11 +6,10 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
 
-  --backdrop: #14211f;
-  --text: #f6f3e7;
-  --brass: #f2bb3b;
+  --backdrop: light-dark(#f4eedd, #2b3130);
+  --text: light-dark(#1b2927, #f6f3e7);
 
   --font: 'Bricolage Grotesque Variable', system-ui, sans-serif;
 }
