@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('font.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light dark;
+
+  --backdrop: light-dark(#f4eedd, #2b3130);
+  --text: light-dark(#1b2927, #f6f3e7);
+
+  --font: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+}

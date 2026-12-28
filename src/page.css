@@ -1,0 +1,63 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--backdrop);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  --icon: clamp(84px, 26vw, 120px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--icon));
+  gap: 28px clamp(16px, 5vw, 36px);
+  place-content: center;
+  min-height: 100dvh;
+  padding: 32px 16px;
+}
+
+a {
+  color: inherit;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 10px;
+  border-radius: 22%;
+  transition: scale 120ms ease-out;
+}
+
+a:active img {
+  scale: 0.93;
+}
+
+a:focus-visible {
+  border-radius: 14px;
+  outline: 3px solid var(--text);
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img {
+    transition: none;
+  }
+}
