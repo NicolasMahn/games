@@ -34,7 +34,11 @@ export async function readGame(entry: Entry): Promise<Game> {
 }
 
 async function get(path: string, { address }: Entry): Promise<Response> {
-  const response = await fetch(new URL(path, address), { signal: AbortSignal.timeout(10_000) });
+  const response = await fetch(new URL(path, address), {
+    // The games send whoever asks for a missing file to their start page.
+    redirect: 'error',
+    signal: AbortSignal.timeout(10_000),
+  });
   if (!response.ok) throw new Error(`${path} answers with ${response.status}.`);
   return response;
 }

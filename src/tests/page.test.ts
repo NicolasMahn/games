@@ -23,11 +23,13 @@ async function startGame(t: TestContext, listener: RequestListener): Promise<Ent
   return { address: `http://127.0.0.1:${port}`, about: 'Karten loswerden', players: 'zu zweit' };
 }
 
+/** Like the real games, it answers with its start page instead of a missing file. */
 const serve =
   (files: Record<string, string>): RequestListener =>
   ({ url = '' }, response) => {
-    const file = files[url];
-    response.writeHead(file === undefined ? 404 : 200).end(file);
+    if (url === '/') response.end('<!doctype html>');
+    else if (url in files) response.end(files[url]);
+    else response.writeHead(302, { location: '/' }).end();
   };
 
 test('shows a game the way it presents itself', async (t) => {

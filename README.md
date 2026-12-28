@@ -6,9 +6,9 @@ The page that links to all my games, at [games.nicolas-mahn.de](https://games.ni
 
 ## Add a game
 
-1. Give it a repository of its own. The three card games share one structure, so copy the one that is closest and replace `src/game`. Pick a dark felt colour no other game has, and draw the icon as cards on that felt.
+1. Give it a repository of its own. The three card games share one structure, so copy the one that is closest and replace `src/game`. Rename it everywhere before the first deploy, or `deploy/` would overwrite the game it came from. Pick a dark felt colour no other game has, and draw the icon as cards on that felt.
 2. Put it live: its own container on the network `edge`, and one site file in [devops](https://github.com/NicolasMahn/devops), whose README says how.
-3. Add its address to `src/games.ts`, with what kind of game it is and for how many, and run `npm run deploy`.
+3. Add its address to `src/games.ts`, with what kind of game it is and for how many, commit, and run `npm run deploy`.
 
 The page asks the game itself for everything else. For that, `/manifest.webmanifest` needs:
 

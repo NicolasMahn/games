@@ -14,7 +14,7 @@ export const GAMES: Entry[] = [
   },
   {
     address: 'https://durak.nicolas-mahn.de',
-    about: 'Angreifen, abwehren, schummeln',
+    about: 'Angreifen, abwehren, notfalls schummeln',
     players: 'zu zweit bis zu sechst',
   },
   {

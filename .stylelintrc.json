@@ -4,7 +4,7 @@
     "color-named": "never",
     "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "oklch", "oklab", "lab", "lch"],
     "block-no-empty": true,
-    "property-no-unknown": [true, { "ignoreProperties": ["composes"] }],
+    "property-no-unknown": true,
     "declaration-block-no-duplicate-properties": true,
     "no-duplicate-selectors": true
   },
