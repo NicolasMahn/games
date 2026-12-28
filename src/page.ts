@@ -1,12 +1,12 @@
 import type { Game } from './readGame.ts';
 
-export const iconFile = (game: Game) => `${new URL(game.address).host.split('.')[0]}.svg`;
+export const iconFile = (game: Game) => `${new URL(game.address).hostname}.svg`;
 
 export const page = (games: Game[]) => `<!doctype html>
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Kleine Spiele, allein oder mit Freunden." />
     <title>Spiele</title>
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -16,13 +16,13 @@ export const page = (games: Game[]) => `<!doctype html>
     <link rel="stylesheet" href="page.css" />
   </head>
   <body>
-    <main>${games.map(launcher).join('')}
+    <main>${games.map(tile).join('')}
     </main>
   </body>
 </html>
 `;
 
-const launcher = (game: Game) => `
+const tile = (game: Game) => `
       <a href="${escape(game.address)}">
         <img src="${iconFile(game)}" alt="" />
         ${escape(game.name)}

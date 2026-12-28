@@ -31,6 +31,8 @@ a {
   font-weight: 650;
   line-height: 1.2;
   text-align: center;
+  hyphens: auto;
+  overflow-wrap: anywhere;
   text-decoration: none;
   touch-action: manipulation;
 }

@@ -21,13 +21,12 @@ async function startGame(t: TestContext, listener: RequestListener): Promise<str
   return `http://127.0.0.1:${port}`;
 }
 
-/** Like the real games, it answers with its start page instead of a missing file. */
+/** Like many websites, it answers with its start page when a file is missing. */
 const serve =
   (files: Record<string, string>): RequestListener =>
   ({ url = '' }, response) => {
-    if (url === '/') response.end('<!doctype html>');
-    else if (url in files) response.end(files[url]);
-    else response.writeHead(302, { location: '/' }).end();
+    const type = url.endsWith('.svg') && url in files ? 'image/svg+xml' : 'text/html';
+    response.writeHead(200, { 'content-type': type }).end(files[url] ?? '<!doctype html>');
   };
 
 test('shows a game the way it presents itself', async (t) => {
