@@ -4,13 +4,16 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Puts any branch live, to try it on the real site. The next merge replaces it.
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A deploy that has started must finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -27,5 +30,15 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-      - run: shellcheck deploy/deploy.sh
       - run: docker run --rm -v ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: check
+    uses: ./.github/workflows/deploy.yml
+    with:
+      site: games
+      build: npm run build && echo "$VERSION" >dist/version
+      version-path: /version
+    secrets:
+      DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}

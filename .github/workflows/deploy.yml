@@ -1,0 +1,65 @@
+name: Deploy
+
+# Puts one game live. Every game's CI calls this once its own checks have passed.
+on:
+  workflow_call:
+    inputs:
+      site:
+        description: The game's subdomain, which is also its folder in /opt on the server
+        type: string
+        required: true
+      build:
+        description: Fills dist/ and puts $VERSION where version-path shows it
+        type: string
+        required: true
+      version-path:
+        description: The address on the site that answers with the running version
+        type: string
+        required: true
+    secrets:
+      DEPLOY_KEY:
+        description: Made by site-deploys/grant.sh in NicolasMahn/devops
+        required: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: deploy
+    env:
+      HOST: ${{ inputs.site }}.nicolas-mahn.de
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: echo "VERSION=${GITHUB_SHA::7}" >>"$GITHUB_ENV"
+      - run: npm ci
+      - run: ${{ inputs.build }}
+      - name: Ship
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIECme3zTK+7Pq8WU75byVZHQM3k0tlNv9lKzWip0YowE
+        run: |
+          umask 077
+          echo "$DEPLOY_KEY" >"$RUNNER_TEMP/key"
+          echo "$HOST $HOST_KEY" >"$RUNNER_TEMP/known_hosts"
+          tar -c dist -C deploy . | ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes \
+            -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" "deploy@$HOST"
+      - name: Confirm that the new version answers
+        env:
+          ADDRESS: https://${{ inputs.site }}.nicolas-mahn.de${{ inputs.version-path }}
+        run: |
+          live=$(curl -fsS --retry 5 --retry-all-errors "$ADDRESS")
+          echo "$ADDRESS answers: $live"
+          [[ "$live" == *"$VERSION"* ]]
