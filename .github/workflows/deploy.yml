@@ -32,7 +32,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency: deploy
     env:
       HOST: ${{ inputs.site }}.nicolas-mahn.de
     steps:
@@ -54,7 +53,7 @@ jobs:
           umask 077
           echo "$DEPLOY_KEY" >"$RUNNER_TEMP/key"
           echo "$HOST $HOST_KEY" >"$RUNNER_TEMP/known_hosts"
-          tar -c dist -C deploy . | ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes \
+          tar -c dist -C deploy . | ssh -T -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes \
             -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" "deploy@$HOST"
       - name: Confirm that the new version answers
         env:
