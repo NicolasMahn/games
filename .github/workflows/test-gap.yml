@@ -1,0 +1,36 @@
+name: Test gap
+
+# Comments which changed lines of a pull request no test reached. It informs and never blocks: a
+# required number would only bring tests that exist for the number.
+#
+# The caller has uploaded each lcov.info as an artifact called coverage-<name>, and grants
+# pull-requests: write.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: coverage-*
+          path: coverage
+      - run: >-
+          pipx run diff-cover==12.1.2 coverage/*/lcov.info
+          --compare-branch "origin/$BASE" --format markdown:test-gap.md
+        env:
+          BASE: ${{ github.base_ref }}
+      - run: gh pr comment "$PR" --body-file test-gap.md --edit-last --create-if-none
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
